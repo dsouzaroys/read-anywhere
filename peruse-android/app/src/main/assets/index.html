@@ -178,6 +178,22 @@
 <!-- ============ LIBRARY ============ -->
 <div id="libraryScreen">
   <div id="libHead">
+    <svg id="logoMark" viewBox="0 0 64 64" width="42" height="42" aria-hidden="true">
+      <defs>
+        <radialGradient id="lg" cx="50%" cy="46%" r="60%">
+          <stop offset="0%" stop-color="#e8a33d" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#e8a33d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="64" height="64" rx="14" fill="#171310"/>
+      <rect width="64" height="64" rx="14" fill="url(#lg)"/>
+      <g transform="rotate(-6 32 32)">
+        <rect x="18" y="11" width="28" height="40" rx="4" fill="#fbf7ef"/>
+        <text x="32" y="37" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="24" fill="#b97416" text-anchor="middle">P</text>
+        <rect x="25" y="42" width="14" height="2" rx="1" fill="#9c917f"/>
+        <rect x="27" y="46" width="10" height="2" rx="1" fill="#e8a33d"/>
+      </g>
+    </svg>
     <h1 class="serif">Per<em>use</em></h1>
     <button class="iconBtn" id="settingsBtn">⚙ API key</button>
   </div>
