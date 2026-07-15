@@ -23,11 +23,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Verify icon files are in this commit
+        run: |
+          test -f app/src/main/res/mipmap-xxxhdpi/ic_launcher.png || { echo "::error::ICON FILES MISSING — res/mipmap folders were not pushed to the repo"; exit 1; }
+          grep -q "@mipmap/ic_launcher" app/src/main/AndroidManifest.xml || { echo "::error::MANIFEST IS OLD — still pointing at the default Android icon"; exit 1; }
+          echo "Icons present, manifest OK"
+
       - name: Build debug APK
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: peruse-debug-apk
+          name: peruse-apk-build-${{ github.run_number }}
           path: app/build/outputs/apk/debug/app-debug.apk
